@@ -1,7 +1,7 @@
 import {Button, Menu, Popover, Skeleton, Text, Tooltip} from '@mantine/core';
 import {useDisclosure, useTimeout} from '@mantine/hooks';
 import classNames from 'classnames';
-import {Check, ChevronDown, CircleCheck, Plus, Trash2} from 'lucide-react';
+import {Check, ChevronDown, CircleCheck, Pencil, Plus, Trash2} from 'lucide-react';
 import React, {useCallback, useLayoutEffect, useRef, useState} from 'react';
 import {useShallow} from 'zustand/react/shallow';
 import ProBadge from '@/common/components/ProBadge';
@@ -22,6 +22,7 @@ import {getCurrentChannel} from '@/utils/channel';
 import {isUserPro} from '@/utils/pro';
 import {getCurrentUser} from '@/utils/user';
 import styles from './EmoteModal.module.css';
+import openEmoteRenameModal from './openEmoteRenameModal';
 import useEmoteModalStore, {availabilityKey, performAdd, performRemove, UNKNOWN_AVAILABILITY} from './store';
 import {canAddEmote} from './utils';
 
@@ -175,8 +176,8 @@ function EmoteSetRow({emoteId, emoteSet, state}) {
   return <AddMenuRow label={emoteSetName(emoteSet)} state={state} onClick={handleAdd} />;
 }
 
-// the up-front destination's add, then once it's in, a ticked button whose menu removes it
-function UpFrontButton({emote, destination, state, addLabel, statusLabel, title, onAdd}) {
+// the up-front destination's add, then once it's in, a ticked button whose menu renames or removes it
+function UpFrontButton({emote, liveEmote, destination, state, addLabel, statusLabel, title, renameTitle, onAdd}) {
   const portalRef = usePortalRef();
   const removeFailed = useEmoteModalStore((store) => store.removeErrors[destination] === true);
   const {added} = state;
@@ -193,6 +194,10 @@ function UpFrontButton({emote, destination, state, addLabel, statusLabel, title,
       onAdd();
     }
   }, [actionReady, added, onAdd]);
+  const handleRename = useCallback(
+    () => openEmoteRenameModal({emote, liveEmote, destination, title: renameTitle}),
+    [destination, emote, liveEmote, renameTitle]
+  );
   const handleRemove = useCallback(() => performRemove(emote.id, destination), [destination, emote.id]);
   const tooltip = added ? undefined : state.tooltip;
 
@@ -247,10 +252,18 @@ function UpFrontButton({emote, destination, state, addLabel, statusLabel, title,
           </Button>
         </Tooltip>
       </Menu.Target>
-      <Menu.Dropdown ref={refs.setFloating} {...getFloatingProps()}>
+      <Menu.Dropdown ref={refs.setFloating} className={styles.statusMenuDropdown} {...getFloatingProps()}>
         <div className={styles.statusMenuTitle}>
-          {formatMessage({defaultMessage: 'As <b>{code}</b>'}, {code: emote.code, b: renderEmphasis})}
+          {formatMessage({defaultMessage: 'As <b>{code}</b>'}, {code: (liveEmote ?? emote).code, b: renderEmphasis})}
         </div>
+        <Menu.Divider />
+        {/* waits for the copy in chat, which holds the emote's code there: an add may still be on its way */}
+        <Menu.Item
+          leftSection={<Pencil size={16} className={styles.renameIcon} />}
+          disabled={liveEmote == null}
+          onClick={handleRename}>
+          {formatMessage({defaultMessage: 'Rename'})}
+        </Menu.Item>
         <Menu.Divider />
         <Menu.Item color="red" leftSection={<Trash2 size={16} />} onClick={handleRemove}>
           {formatMessage({defaultMessage: 'Remove'})}
@@ -269,6 +282,9 @@ export default function EmoteAddButtons({emote}) {
   const emoteSets = loadedEmoteSets ?? NO_EMOTE_SETS;
   // undefined while it loads, null for the channel's own emotes
   const liveSetId = useEmoteModalStore((state) => (userId != null ? state.liveSetIds[userId] : null));
+  const liveEmote = useEmoteModalStore((state) =>
+    userId != null ? state.liveEmotes[userId]?.find((candidate) => candidate.id === emote.id) : undefined
+  );
 
   const [menuOpened, {close: closeMenu, toggle: toggleMenu}] = useDisclosure(false);
   const {refs, getReferenceProps, getFloatingProps} = useShadowDismiss(menuOpened, closeMenu);
@@ -423,6 +439,12 @@ export default function EmoteAddButtons({emote}) {
                 }
                 statusLabel={liveSet != null ? emoteSetName(liveSet) : formatMessage({defaultMessage: 'Channel'})}
                 title={liveSet != null ? emoteSetName(liveSet) : undefined}
+                renameTitle={
+                  liveSet != null
+                    ? formatMessage({defaultMessage: 'Rename Emote in Your {name} Set'}, {name: emoteSetName(liveSet)})
+                    : formatMessage({defaultMessage: 'Rename Emote in Your Channel'})
+                }
+                liveEmote={liveEmote}
                 onAdd={handleAddUpFront}
               />
               <Button

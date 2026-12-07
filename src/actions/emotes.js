@@ -20,6 +20,11 @@ export async function removeSharedEmote(emoteId, userId, emoteSetId) {
   return api.delete(`emotes/${emoteId}/shared/${userId}/${emoteSetId}`);
 }
 
+// null puts back the emote's own code
+export async function setSharedEmoteCode(emoteId, userId, emoteSetId, code) {
+  return api.put(`emotes/${emoteId}/shared/${userId}/${emoteSetId}/code`, {body: {code}});
+}
+
 export async function addPersonalEmote(emoteId, userId) {
   return api.put(`emotes/${emoteId}/personal/${userId}`);
 }

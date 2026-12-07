@@ -5,6 +5,7 @@ import {
   getEmoteAvailability,
   getEmoteSets,
   removeSharedEmote,
+  setSharedEmoteCode,
 } from '@/actions/emotes';
 import {getUser} from '@/actions/users';
 import {openSignInModal, openSubscriptionUpgradeModal} from '@/common/utils/modal';
@@ -30,6 +31,8 @@ const useEmoteModalStore = create(() => ({
   emoteSets: {},
   // user id -> the id of the set live in their chat, null for their channel's own emotes, absent while it loads
   liveSetIds: {},
+  // user id -> the emotes live in their chat, each with its code there (a rename's codeOriginal beside it)
+  liveEmotes: {},
   // add destination -> true while a failed remove says so
   removeErrors: {},
 }));
@@ -90,16 +93,27 @@ export async function fetchEmoteSets(userId) {
   }
 }
 
-// the primary set can change on the website too; one that can't be read leaves Channel up front
+// the primary set can change on the website too; a first read that fails leaves Channel up front, a later one
+// keeps what's known
 export async function fetchLiveSet(userId) {
-  let liveSetId = null;
   try {
-    const {primaryEmoteSetId} = await getUser(userId);
-    liveSetId = primaryEmoteSetId == null || primaryEmoteSetId === userId ? null : primaryEmoteSetId;
+    const {primaryEmoteSetId, channelEmotes = [], sharedEmotes = []} = await getUser(userId);
+    const liveSetId = primaryEmoteSetId == null || primaryEmoteSetId === userId ? null : primaryEmoteSetId;
+    useEmoteModalStore.setState((state) => ({
+      liveSetIds: {...state.liveSetIds, [userId]: liveSetId},
+      liveEmotes: {...state.liveEmotes, [userId]: [...channelEmotes, ...sharedEmotes]},
+    }));
   } catch {
-    // Channel up front
+    useEmoteModalStore.setState((state) => ({
+      liveSetIds: {[userId]: null, ...state.liveSetIds},
+      liveEmotes: {[userId]: [], ...state.liveEmotes},
+    }));
   }
-  useEmoteModalStore.setState((state) => ({liveSetIds: {...state.liveSetIds, [userId]: liveSetId}}));
+}
+
+// the set live in chat, or the channel's own emotes when there's none
+function isLiveDestination(userId, destination) {
+  return destination === (useEmoteModalStore.getState().liveSetIds[userId] ?? EmoteAddDestinations.CHANNEL);
 }
 
 function addToDestination(emoteId, userId, destination) {
@@ -175,6 +189,10 @@ export async function performAdd(emoteId, destination) {
       },
     }));
     setStatus(AsyncStatuses.IDLE);
+    // the copy in chat carries the emote's code there, which Rename starts from
+    if (isLiveDestination(user.id, destination)) {
+      fetchLiveSet(user.id);
+    }
   } catch {
     setStatus(AsyncStatuses.ERROR);
     await wait(ERROR_STATUS_DURATION);
@@ -218,6 +236,33 @@ export async function performRemove(emoteId, destination) {
       setRemoveError(destination, false);
     }
   }
+}
+
+// a code for the emote in the set live in chat, null putting back its own; a refusal throws for the form to show
+export async function renameLiveEmote(emoteId, destination, code) {
+  const {user} = useAuthStore.getState();
+  if (user == null) {
+    return;
+  }
+
+  await setSharedEmoteCode(
+    emoteId,
+    user.id,
+    destination === EmoteAddDestinations.CHANNEL ? user.id : destination,
+    code
+  );
+  useEmoteModalStore.setState((state) => ({
+    liveEmotes: {
+      ...state.liveEmotes,
+      [user.id]: (state.liveEmotes[user.id] ?? []).map((liveEmote) => {
+        if (liveEmote.id !== emoteId) {
+          return liveEmote;
+        }
+        const original = liveEmote.codeOriginal ?? liveEmote.code;
+        return {...liveEmote, code: code ?? original, codeOriginal: code == null ? null : original};
+      }),
+    },
+  }));
 }
 
 // statuses outlive the modal, so every open resets them and supersedes in-flight adds

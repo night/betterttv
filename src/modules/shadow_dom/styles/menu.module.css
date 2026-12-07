@@ -42,3 +42,9 @@
   justify-content: start;
   justify-items: start;
 }
+
+/* edge to edge, through the dropdown's padding */
+.divider {
+  margin: 4px -4px;
+  border-color: var(--mantine-color-default-border);
+}

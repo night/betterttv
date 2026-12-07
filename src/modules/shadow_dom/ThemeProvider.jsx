@@ -145,6 +145,7 @@ const mantineTheme = createTheme({
         item: menuStyles.item,
         itemLabel: menuStyles.itemLabel,
         itemSection: menuStyles.itemSection,
+        divider: menuStyles.divider,
       },
       defaultProps: {radius: 'lg', shadow: 'lg'},
     }),

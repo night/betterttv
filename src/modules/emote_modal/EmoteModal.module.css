@@ -264,6 +264,17 @@
   }
 }
 
+/* the website's small menus' width, as min and max since Mantine writes the width inline */
+.statusMenuDropdown {
+  min-width: 200px;
+  max-width: 200px;
+}
+
+/* the website's menu icons, dimmed beside their label; Remove's takes its red */
+.renameIcon {
+  color: var(--mantine-color-dimmed);
+}
+
 /* the status menu's heading, the theme's menu rows' 12px sides */
 .statusMenuTitle {
   padding: 8px 12px 4px;
