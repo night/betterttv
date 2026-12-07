@@ -9,6 +9,7 @@ import shadowDOM from '@/modules/shadow_dom/index';
 import {bindTooltip} from '@/modules/tooltip/index';
 import domObserver from '@/observers/dom';
 import settings from '@/settings';
+import Sentry from '@/utils/sentry';
 import twitch from '@/utils/twitch';
 import {getCurrentUser} from '@/utils/user';
 import {isStandaloneWindow} from '@/utils/window';
@@ -35,21 +36,37 @@ function setHandleOpen(newHandleOpen) {
 }
 
 class SafeEmoteMenu extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {hasError: false};
+  }
+
   componentDidMount() {
     const {onMount} = this.props;
     onMount();
   }
 
-  componentDidCatch(error, info) {
+  componentDidCatch(error) {
     const {onError} = this.props;
-    onError(error, info);
+    Sentry.captureException(error);
+    // onError is the button unloader, whose optional arguments are DOM nodes
+    onError();
+    // unmount so the next chat load retries instead of re-adding a button for a dead menu
+    unloadEmoteMenu();
   }
 
+  // every BetterTTV component shares one React root, so render nothing after a crash rather than
+  // rendering the menu again, which would throw past this boundary and unmount settings too
   static getDerivedStateFromError() {
-    return null;
+    return {hasError: true};
   }
 
   render() {
+    const {hasError} = this.state;
+    if (hasError) {
+      return null;
+    }
+
     return <EmoteMenu {...this.props} />;
   }
 }
