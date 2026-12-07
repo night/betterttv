@@ -20,7 +20,7 @@ function validChannelDestination(channel) {
   return currentChannel.id === providerId && currentChannel.provider === provider;
 }
 
-function createEmote(id, code, animated, user) {
+export function createEmote(id, code, animated, user) {
   return new Emote({
     id,
     category,
