@@ -31,7 +31,7 @@ const useEmoteModalStore = create(() => ({
   emoteSets: {},
   // user id -> the id of the set live in their chat, null for their channel's own emotes, absent while it loads
   liveSetIds: {},
-  // user id -> the emotes live in their chat, each with its code there (a rename's codeOriginal beside it)
+  // user id -> the shared emotes live in their chat, each with its code there (a rename's codeOriginal beside it)
   liveEmotes: {},
   // add destination -> true while a failed remove says so
   removeErrors: {},
@@ -93,15 +93,14 @@ export async function fetchEmoteSets(userId) {
   }
 }
 
-// the primary set can change on the website too; a first read that fails leaves Channel up front, a later one
-// keeps what's known
+// the website can change it too; a failed read leaves Channel up front, unless an earlier read filled it in
 export async function fetchLiveSet(userId) {
   try {
-    const {primaryEmoteSetId, channelEmotes = [], sharedEmotes = []} = await getUser(userId);
+    const {primaryEmoteSetId, sharedEmotes = []} = await getUser(userId);
     const liveSetId = primaryEmoteSetId == null || primaryEmoteSetId === userId ? null : primaryEmoteSetId;
     useEmoteModalStore.setState((state) => ({
       liveSetIds: {...state.liveSetIds, [userId]: liveSetId},
-      liveEmotes: {...state.liveEmotes, [userId]: [...channelEmotes, ...sharedEmotes]},
+      liveEmotes: {...state.liveEmotes, [userId]: sharedEmotes},
     }));
   } catch {
     useEmoteModalStore.setState((state) => ({
