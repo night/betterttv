@@ -16,6 +16,7 @@ import {getCurrentUser} from '@/utils/user';
 import watcher from '@/watcher';
 import styles from './EmoteLinks.module.css';
 
+const CHAT_LINE_SELECTOR = '.chat-line__message';
 const LINK_SELECTOR = 'a.link-fragment';
 const MESSAGE_BODY_SELECTOR = '[data-a-target="chat-line-message-body"]';
 const DELETED_NOTICE_SELECTOR = '.chat-line__message--deleted-notice';
@@ -141,7 +142,7 @@ function handleDeletedNotice(node, isConnected) {
     return;
   }
 
-  node.closest('.chat-line__message')?.querySelector(CARD_SELECTOR)?.remove();
+  node.closest(CHAT_LINE_SELECTOR)?.querySelector(CARD_SELECTOR)?.remove();
 }
 
 // only the broadcaster can add to the channel, and everyone else would just add api load
@@ -167,12 +168,12 @@ async function embedEmoteLink(element) {
   }
 
   const emote = await loadEmote(anchor.href.match(EMOTE_LINK_REGEX)[1]);
-  // a deletion can land while the fetch is pending: twitch swaps the body out, chat_deleted_messages strips the hrefs
+  // a deletion can land mid-fetch: twitch swaps the body out, chat_deleted_messages strips the hrefs
   if (
     emote == null ||
     !body.isConnected ||
     !anchor.hasAttribute('href') ||
-    body.nextElementSibling?.classList.contains(styles.card)
+    body.nextElementSibling?.matches(CARD_SELECTOR)
   ) {
     return;
   }
