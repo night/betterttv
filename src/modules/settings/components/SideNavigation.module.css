@@ -154,8 +154,8 @@
 
 /* external link rows show an external-link icon on the right only while hovered or focused */
 .externalLinkIcon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   color: var(--mantine-color-dimmed);
   opacity: 0;
 }

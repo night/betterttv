@@ -1,4 +1,4 @@
-import {EXT_VER} from '@/constants';
+import {EXT_VER, ExternalLinks} from '@/constants';
 import debug from './debug';
 
 const browser = window.chrome || window.browser;
@@ -8,19 +8,19 @@ const Extensions = {
     scheme: 'chrome-extension://',
     id: 'ajopnjidmegmdimjlfnijceegpefgped',
     resourcesId: 'ajopnjidmegmdimjlfnijceegpefgped',
-    reviewUrl: 'https://chromewebstore.google.com/detail/betterttv/ajopnjidmegmdimjlfnijceegpefgped/reviews',
+    reviewUrl: ExternalLinks.CHROME_WEB_STORE_REVIEWS,
   },
   EDGE: {
     scheme: 'chrome-extension://',
     id: 'icllegkipkooaicfmdfaloehobmglglb',
     resourcesId: 'icllegkipkooaicfmdfaloehobmglglb',
-    reviewUrl: 'https://microsoftedge.microsoft.com/addons/detail/betterttv/icllegkipkooaicfmdfaloehobmglglb',
+    reviewUrl: ExternalLinks.EDGE_ADD_ONS,
   },
   FIREFOX: {
     scheme: 'moz-extension://',
     id: 'firefox@betterttv.net',
     resourcesId: browser?.runtime?.id || undefined,
-    reviewUrl: 'https://addons.mozilla.org/firefox/addon/betterttv/reviews/',
+    reviewUrl: ExternalLinks.FIREFOX_ADD_ONS_REVIEWS,
   },
 };
 
@@ -72,7 +72,7 @@ export default {
   getExtension() {
     return currentExtension;
   },
-  // the store page to review the extension in, falling back to Chrome's when it isn't an extension
+  // falls back to Chrome's store when BetterTTV runs as a script rather than an extension
   reviewUrl() {
     return (currentExtension ?? Extensions.CHROME).reviewUrl;
   },
