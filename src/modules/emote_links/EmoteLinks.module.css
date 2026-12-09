@@ -1,0 +1,141 @@
+/* chat is outside the shadow root, so the card carries the extension's token values itself */
+.card {
+  --card-bg: #ffffff;
+  --card-bg-hover: #f1f3f5;
+  --card-bg-active: #e9ecef;
+  --card-border: #dee2e6;
+  --card-border-hover: #dee2e6;
+  --card-text: #212529;
+  --card-dimmed: #868e96;
+  /* the modal's elevated contrast button */
+  --card-action-bg: #2e2e2e;
+  --card-action-bg-hover: #3b3b3b;
+  --card-action-bg-active: #424242;
+  --card-action-border: #424242;
+  --card-action-color: #f8f9fa;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 4px;
+  /* the centered button sits 16px from the top and bottom, so 16px from the right too */
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background-color: var(--card-bg);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  color: var(--card-text);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+:global(.tw-root--theme-dark) .card {
+  --card-bg: #1f1f1f;
+  --card-bg-hover: #2e2e2e;
+  --card-bg-active: #3b3b3b;
+  --card-border: #2e2e2e;
+  --card-border-hover: #424242;
+  --card-text: #c9c9c9;
+  --card-dimmed: #999999;
+  --card-action-bg: #f1f3f5;
+  --card-action-bg-hover: #e9ecef;
+  --card-action-bg-active: #dee2e6;
+  --card-action-border: #ced4da;
+  --card-action-color: #343a40;
+}
+
+.card:hover {
+  border-color: var(--card-border-hover);
+  background-color: var(--card-bg-hover);
+}
+
+.card:active {
+  background-color: var(--card-bg-active);
+}
+
+.emote {
+  flex-shrink: 0;
+  max-width: 96px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.code,
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.uploader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--card-dimmed);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+/* the elevated button's press: the 2px bottom border collapses to 1px */
+.action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 4px;
+  height: 32px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--card-action-border);
+  border-bottom-width: 2px;
+  border-radius: 10px;
+  background-color: var(--card-action-bg);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  color: var(--card-action-color);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 100ms ease-in-out,
+    border-color 100ms ease-in-out;
+}
+
+.action:hover {
+  background-color: var(--card-action-bg-hover);
+}
+
+.action:active {
+  border-bottom-width: 1px;
+  background-color: var(--card-action-bg-active);
+}

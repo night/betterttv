@@ -9,7 +9,7 @@ import watcher from '@/watcher';
 
 const CHAT_LINE_SELECTOR = '.chat-line__message';
 const CHAT_LINE_LINK_SELECTOR = 'a.link-fragment';
-const CHAT_LINE_CLIP_CARD_SELECTOR = '.chat-card';
+const CHAT_LINE_CARD_SELECTOR = '.chat-card, [data-bttv-emote-link]';
 const CHAT_LINE_DELETED_CLASS = 'bttv-chat-line-deleted';
 
 function isVisible(node) {
@@ -112,7 +112,7 @@ class ChatDeletedMessagesModule {
           message.querySelectorAll(CHAT_LINE_LINK_SELECTOR).forEach((node) => {
             node.removeAttribute('href');
           });
-          message.querySelector(CHAT_LINE_CLIP_CARD_SELECTOR)?.remove();
+          message.querySelectorAll(CHAT_LINE_CARD_SELECTOR).forEach((node) => node.remove());
           break;
       }
     });

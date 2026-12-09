@@ -27,3 +27,7 @@ export async function getEmoteSets(userId) {
 export async function getEmoteAvailability(emoteId) {
   return api.get(`emotes/${emoteId}/availability`);
 }
+
+export async function getEmote(emoteId) {
+  return api.get(`emotes/${emoteId}`);
+}
