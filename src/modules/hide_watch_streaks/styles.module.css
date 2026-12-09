@@ -1,0 +1,8 @@
+/* Twitch renders the recovery reminder with a black flame in the private chat callout queue.
+   The milestone callout uses the same SVG path with an orange fill. */
+.hideRecoveryReminder
+  :global([data-test-selector='chat-private-callout-queue__callout-container']):has(
+    svg path[d^='M11 4.5L9 2L4.80069 6.89'][fill='black']
+  ) {
+  display: none !important;
+}
