@@ -10,6 +10,12 @@
   object-fit: contain;
 }
 
+/* inline, the input emote is only as tall as the text line. as a block it is twitch's square emote slot, so the hover
+   background is square too */
+.inputEmote {
+  display: inline-block;
+}
+
 .inputEmote * {
   pointer-events: none;
 }
