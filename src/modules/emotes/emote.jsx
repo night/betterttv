@@ -53,7 +53,6 @@ export default class Emote {
   render(prefixModifiers, suffixModifiers, classNames) {
     const categoryClass = this.category.id;
     const idClass = `${this.category.id}-emo-${this.id}`;
-    const channelName = this.channel && (this.channel.displayName || this.channel.name);
 
     const emotesSettingValue = settings.get(SettingIds.EMOTES);
     const showAnimatedEmotes =
@@ -89,7 +88,15 @@ export default class Emote {
     }
     container.appendChild(image);
 
-    bindTooltip(container, {
+    this.bindTooltipAndModal(container, image);
+
+    return container;
+  }
+
+  bindTooltipAndModal(element, image) {
+    const channelName = this.channel && (this.channel.displayName || this.channel.name);
+
+    bindTooltip(element, {
       content: (
         <EmoteTooltipContent
           imageSrc={createSrc(this.images, false, '4x')}
@@ -103,9 +110,7 @@ export default class Emote {
     });
 
     if (this.category.id !== EmoteCategories.BETTERTTV_EMOJI) {
-      bindEmoteModal(container, {emote: this});
+      bindEmoteModal(element, {emote: this});
     }
-
-    return container;
   }
 }
