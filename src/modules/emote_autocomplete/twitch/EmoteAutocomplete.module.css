@@ -9,3 +9,7 @@
   width: 2.8rem;
   object-fit: contain;
 }
+
+.inputEmote * {
+  pointer-events: none;
+}

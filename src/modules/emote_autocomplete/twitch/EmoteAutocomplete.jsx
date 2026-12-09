@@ -8,11 +8,12 @@ import {createSrcSet, createSrc} from '@/utils/image';
 import twitch from '@/utils/twitch';
 import {getCurrentUser} from '@/utils/user';
 import watcher from '@/watcher';
-import './EmoteAutocomplete.module.css';
+import styles from './EmoteAutocomplete.module.css';
 
 const EMOTE_ID_BETTERTTV_PREFIX = '__BTTV__';
 const CUSTOM_SET_ID = 'BETTERTTV_EMOTES';
 const AUTOCOMPLETE_MATCH_IMAGE_QUERY = '.emote-autocomplete-provider__image, .chat-line__message--emote';
+const CHAT_INPUT_EMOTE_QUERY = '.wysiwig-chat-input-emote';
 
 const PATCHED_SENTINEL = Symbol('patched symbol');
 
@@ -188,8 +189,17 @@ function patchEmoteImage(image, isConnected) {
     image.src = createSrc(emote.images, shouldRenderStatic);
   }
 
+  // twitch's tooltip and emote card can't resolve our emote ids. the css sends every pointer event in the input emote
+  // to the input emote itself, where ours take over
+  const inputEmote = image.closest(CHAT_INPUT_EMOTE_QUERY);
+  if (inputEmote != null) {
+    inputEmote.classList.add(styles.inputEmote);
+    emote.bindTooltipAndModal(inputEmote, image);
+  }
+
   if (shouldRenderStatic) {
-    image.addEventListener('mouseenter', () => {
+    const hoverTarget = inputEmote ?? image;
+    hoverTarget.addEventListener('mouseenter', () => {
       if (image.srcset) {
         image.srcset = createSrcSet(emote.images, false);
       }
@@ -197,7 +207,7 @@ function patchEmoteImage(image, isConnected) {
         image.src = createSrc(emote.images, false);
       }
     });
-    image.addEventListener('mouseleave', () => {
+    hoverTarget.addEventListener('mouseleave', () => {
       if (image.srcset) {
         image.srcset = createSrcSet(emote.images, true);
       }
