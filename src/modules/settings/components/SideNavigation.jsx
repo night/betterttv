@@ -166,7 +166,7 @@ function SideNavigation({open, setOpen}) {
           <NavigationButton
             className={classNames(clickableStyles.clickableContainer, styles.categoryButton, styles.externalLinkButton)}
             href={extension.reviewUrl()}
-            label={formatMessage({defaultMessage: 'Leave us a review'})}
+            label={formatMessage({defaultMessage: 'Rate BetterTTV'})}
             rightSection={<ExternalLink className={styles.externalLinkIcon} />}>
             <Star className={styles.navigationIcon} />
           </NavigationButton>
