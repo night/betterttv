@@ -8,16 +8,19 @@ const Extensions = {
     scheme: 'chrome-extension://',
     id: 'ajopnjidmegmdimjlfnijceegpefgped',
     resourcesId: 'ajopnjidmegmdimjlfnijceegpefgped',
+    reviewUrl: 'https://chromewebstore.google.com/detail/betterttv/ajopnjidmegmdimjlfnijceegpefgped/reviews',
   },
   EDGE: {
     scheme: 'chrome-extension://',
     id: 'icllegkipkooaicfmdfaloehobmglglb',
     resourcesId: 'icllegkipkooaicfmdfaloehobmglglb',
+    reviewUrl: 'https://microsoftedge.microsoft.com/addons/detail/betterttv/icllegkipkooaicfmdfaloehobmglglb',
   },
   FIREFOX: {
     scheme: 'moz-extension://',
     id: 'firefox@betterttv.net',
     resourcesId: browser?.runtime?.id || undefined,
+    reviewUrl: 'https://addons.mozilla.org/firefox/addon/betterttv/reviews/',
   },
 };
 
@@ -68,6 +71,10 @@ export default {
   },
   getExtension() {
     return currentExtension;
+  },
+  // the store page to review the extension in, falling back to Chrome's when it isn't an extension
+  reviewUrl() {
+    return (currentExtension ?? Extensions.CHROME).reviewUrl;
   },
   url(path, breakCache = false) {
     if (!currentScriptSrc) {
