@@ -15,6 +15,7 @@ import {
   PaintbrushVertical,
   Scale,
   Smile,
+  Star,
   Upload,
   Users,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ import {EXT_VER, ExternalLinks, PageTypes} from '@/constants';
 import formatMessage from '@/i18n/index';
 import {PageContext} from '@/modules/settings/contexts/PageContext';
 import {registerSearchEntry} from '@/modules/settings/search-entries';
+import extension from '@/utils/extension';
 import styles from './Footer.module.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -53,6 +55,12 @@ const FOOTER_EXPLORE_LINKS = [
     keywords: ['language', 'localization'],
     icon: Languages,
     label: formatMessage({defaultMessage: 'Submit Translations'}),
+  },
+  {
+    href: extension.reviewUrl(),
+    keywords: ['review', 'rating', 'store', 'stars'],
+    icon: Star,
+    label: formatMessage({defaultMessage: 'Rate BetterTTV'}),
   },
 ];
 

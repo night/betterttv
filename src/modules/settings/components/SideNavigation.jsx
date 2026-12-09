@@ -1,6 +1,6 @@
 import {ActionIcon, Button, Overlay, useMantineTheme} from '@mantine/core';
 import classNames from 'classnames';
-import {Flame, PanelLeftClose, TriangleAlert} from 'lucide-react';
+import {ExternalLink, Flame, PanelLeftClose, Star, TriangleAlert} from 'lucide-react';
 import React, {use, useCallback, useMemo} from 'react';
 import {useShallow} from 'zustand/react/shallow';
 import ProBadge from '@/common/components/ProBadge';
@@ -14,6 +14,7 @@ import {PageContext} from '@/modules/settings/contexts/PageContext';
 import {useUnseenSettingPanelIds} from '@/modules/settings/stores/promotion-store';
 import useAuthStore from '@/stores/auth';
 import {useUsernameLook} from '@/stores/username-looks';
+import extension from '@/utils/extension';
 import {isUserPro} from '@/utils/pro';
 import {getCurrentUserProfilePicture} from '@/utils/user';
 import clickableStyles from './ClickableContainer.module.css';
@@ -34,12 +35,14 @@ function CloseMenuButton({onClick, className}) {
   );
 }
 
-function NavigationButton({children, onClick, active, label, className, rightSection}) {
+function NavigationButton({children, onClick, href, active, label, className, rightSection}) {
   const {primaryColor} = useMantineTheme();
   const activeColor = active ? primaryColor : undefined;
+  const linkProps = href != null ? {component: 'a', href, target: '_blank', rel: 'noreferrer'} : null;
 
   return (
     <Button
+      {...linkProps}
       variant="light"
       size="lg"
       radius="lg"
@@ -159,6 +162,13 @@ function SideNavigation({open, setOpen}) {
             onClick={() => handleNavigate(PageTypes.PRO_HOME)}
             label={formatMessage({defaultMessage: 'BetterTTV Pro'})}>
             <Flame className={styles.navigationIcon} />
+          </NavigationButton>
+          <NavigationButton
+            className={classNames(clickableStyles.clickableContainer, styles.categoryButton, styles.externalLinkButton)}
+            href={extension.reviewUrl()}
+            label={formatMessage({defaultMessage: 'Rate BetterTTV'})}
+            rightSection={<ExternalLink className={styles.externalLinkIcon} />}>
+            <Star className={styles.navigationIcon} />
           </NavigationButton>
           <UserSettingsNavigationButton
             active={page === PageTypes.USER_SETTINGS}

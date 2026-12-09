@@ -152,6 +152,19 @@
   padding-left: var(--mantine-spacing-xs);
 }
 
+/* external link rows show an external-link icon on the right only while hovered or focused */
+.externalLinkIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--mantine-color-dimmed);
+  opacity: 0;
+}
+
+.externalLinkButton:hover .externalLinkIcon,
+.externalLinkButton:focus-visible .externalLinkIcon {
+  opacity: 1;
+}
+
 /* fixed above the scrollable settings list, with the search inset like the list below it */
 .header {
   display: flex;

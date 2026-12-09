@@ -440,6 +440,10 @@ export const ExternalLinks = {
   DASHBOARD_EDITORS: 'https://betterttv.com/dashboard/editors',
   DASHBOARD_BOTS: 'https://betterttv.com/dashboard/bots',
   DASHBOARD_CHANNEL_POINTS: 'https://betterttv.com/dashboard/twitch_channel_points_reward',
+  CHROME_WEB_STORE_REVIEWS:
+    'https://chromewebstore.google.com/detail/betterttv/ajopnjidmegmdimjlfnijceegpefgped/reviews',
+  EDGE_ADD_ONS: 'https://microsoftedge.microsoft.com/addons/detail/betterttv/icllegkipkooaicfmdfaloehobmglglb',
+  FIREFOX_ADD_ONS_REVIEWS: 'https://addons.mozilla.org/firefox/addon/betterttv/reviews/',
 };
 
 export const CommandProviders = {
