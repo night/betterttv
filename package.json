@@ -70,7 +70,6 @@
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-import-x": "4.19.0",
     "eslint-plugin-prettier": "5.5.7",
-    "git-rev-sync": "3.0.2",
     "globals": "17.15.0",
     "got": "16.2.0",
     "postcss": "8.5.34",

@@ -1,7 +1,6 @@
-import {exec} from 'child_process';
+import {exec, execFileSync} from 'child_process';
 import fs from 'fs/promises';
 import http from 'http';
-import {createRequire} from 'module';
 import path from 'path';
 import {promisify} from 'util';
 import formatjs from '@formatjs/unplugin/vite';
@@ -16,8 +15,6 @@ import postcssPresetEnv from 'postcss-preset-env';
 import postcssUrl from 'postcss-url';
 import {defineConfig} from 'vite';
 
-const require = createRequire(import.meta.url);
-const git = require('git-rev-sync');
 const execAsync = promisify(exec);
 
 const PORT = 2888;
@@ -26,7 +23,7 @@ const DEV_ENDPOINT = `http://127.0.0.1:${PORT}`;
 
 function gitRev() {
   try {
-    return process.env.GIT_REV || git.long();
+    return process.env.GIT_REV || execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
   } catch {
     return process.env.GIT_REV || 'unknown';
   }
