@@ -4,20 +4,28 @@ import {hasFlag} from '@/utils/flags';
 import {loadModuleForPlatforms} from '@/utils/modules';
 import twitch from '@/utils/twitch';
 import watcher from '@/watcher';
+import styles from './styles.module.css';
+
+function watchStreaksHidden() {
+  return !hasFlag(settings.get(SettingIds.CHAT), ChatFlags.WATCH_STREAKS);
+}
 
 class HideWatchStreaksModule {
   constructor() {
     watcher.on('chat.message.handler', (message) => this.handleMessage(message));
+    watcher.on('load', this.toggleRecoveryReminder);
+    settings.on(`changed.${SettingIds.CHAT}`, this.toggleRecoveryReminder);
   }
 
   handleMessage({message, preventDefault}) {
     // Watch streaks are delivered to chat as "viewer milestone" messages.
-    if (
-      !hasFlag(settings.get(SettingIds.CHAT), ChatFlags.WATCH_STREAKS) &&
-      message.type === twitch.getTMIActionTypes()?.VIEWER_MILESTONE
-    ) {
+    if (watchStreaksHidden() && message.type === twitch.getTMIActionTypes()?.VIEWER_MILESTONE) {
       preventDefault();
     }
+  }
+
+  toggleRecoveryReminder() {
+    document.body.classList.toggle(styles.hideRecoveryReminder, watchStreaksHidden());
   }
 }
 

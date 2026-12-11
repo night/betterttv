@@ -33,7 +33,7 @@ const COMMUNITY_HIGHLIGHTS_DESCRIPTION = formatMessage({
 });
 const WATCH_STREAKS_NAME = formatMessage({defaultMessage: 'Watch Streaks in Chat'});
 const WATCH_STREAKS_DESCRIPTION = formatMessage({
-  defaultMessage: 'Show watch streak milestone messages in the chat window.',
+  defaultMessage: 'Show watch streak milestone messages and the reminder to save your streak above the chat input.',
 });
 const MESSAGE_HISTORY_NAME = formatMessage({defaultMessage: 'Message History'});
 const MESSAGE_HISTORY_DESCRIPTION = formatMessage({
