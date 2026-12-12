@@ -585,7 +585,7 @@
   "v8APC5": "Emotes BetterTTV: {emoteCode} foi removido do chat",
   "vCnkHH": "Recompensa após 5 meses de assinatura.",
   "vHL0ZI": "VIP",
-  "vJTwTA": "Se um timer chegar na hora sem mensagens recentes suficientes, ele pula essa rodada e verifica novamente após o próximo intervalo.",
+  "vJTwTA": "Se a hora de um timer chegar sem mensagens recentes suficientes, ele pula essa rodada e verifica novamente após o próximo intervalo.",
   "vd6b9J": "Você não pode enviar mensagens quando o Chat anônimo está ativado. Digite /join ou desative o Chat anônimo nas opções.",
   "vhl+jO": "Você não segue {name}.",
   "vlfuLA": "Mostrar emotes do FrankerFaceZ",
