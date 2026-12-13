@@ -958,7 +958,7 @@ export default {
       const node = searchReactParents(
         getReactInstance(document.querySelector(STREAM_CHAT)),
         (n) => n.pendingProps?.value?.getCommands != null,
-        25
+        50
       );
       context = node.pendingProps.value;
     } catch (_) {}
