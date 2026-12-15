@@ -12,6 +12,7 @@ import {hasFlag} from '@/utils/flags';
 import HTTPError from '@/utils/http-error';
 import {createSrc} from '@/utils/image';
 import {loadModuleForPlatforms} from '@/utils/modules';
+import {decodeUrlObjectId} from '@/utils/object-id';
 import {getCurrentUser} from '@/utils/user';
 import watcher from '@/watcher';
 import styles from './EmoteLinks.module.css';
@@ -22,7 +23,13 @@ const MESSAGE_BODY_SELECTOR = '[data-a-target="chat-line-message-body"]';
 const DELETED_NOTICE_SELECTOR = '.chat-line__message--deleted-notice';
 const CARD_SELECTOR = '[data-bttv-emote-link]';
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-const EMOTE_LINK_REGEX = /^https?:\/\/(?:www\.)?betterttv\.com\/emotes\/([0-9a-f]{24})\/?$/i;
+// the site links emotes as /emotes/<short id>/<slug>, and still takes the hex id with no slug
+const EMOTE_LINK_REGEX = /^https?:\/\/(?:www\.)?betterttv\.com\/emotes\/([0-9a-z]+)(?:\/[^/?#]*)?\/?(?:[?#].*)?$/i;
+
+function getEmoteLinkId(href) {
+  const segment = href.match(EMOTE_LINK_REGEX)?.[1];
+  return segment != null ? decodeUrlObjectId(segment) : null;
+}
 
 // emote id -> promise of the emote, or null when the link gets no card
 const emotes = new Map();
@@ -162,12 +169,12 @@ async function embedEmoteLink(element) {
     return;
   }
 
-  const anchor = [...body.querySelectorAll(LINK_SELECTOR)].find(({href}) => EMOTE_LINK_REGEX.test(href));
+  const anchor = [...body.querySelectorAll(LINK_SELECTOR)].find(({href}) => getEmoteLinkId(href) != null);
   if (anchor == null) {
     return;
   }
 
-  const emote = await loadEmote(anchor.href.match(EMOTE_LINK_REGEX)[1]);
+  const emote = await loadEmote(getEmoteLinkId(anchor.href));
   // a deletion can land mid-fetch: twitch swaps the body out, chat_deleted_messages strips the hrefs
   if (
     emote == null ||
