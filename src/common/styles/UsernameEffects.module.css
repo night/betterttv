@@ -236,6 +236,11 @@
   content: none;
 }
 
+.reducedMotion .season::before,
+.reducedMotion .season::after {
+  content: none;
+}
+
 @keyframes waveHop {
   0%,
   100% {
@@ -278,4 +283,318 @@
   to {
     transform: translateY(0);
   }
+}
+
+@property --bttv-season-time {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes seasonTime {
+  to {
+    --bttv-season-time: 1;
+  }
+}
+
+@keyframes seasonIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes seasonFall {
+  from {
+    transform: translateY(calc(-1 * var(--season-period)));
+    mask-position: 0 var(--season-period);
+  }
+  to {
+    transform: translateY(0);
+    mask-position: 0 0;
+  }
+}
+
+@keyframes seasonRise {
+  from {
+    transform: translateY(0);
+    mask-position: 0 0;
+  }
+  to {
+    transform: translateY(calc(-1 * var(--season-period)));
+    mask-position: 0 var(--season-period);
+  }
+}
+
+@keyframes seasonSway {
+  from {
+    translate: calc(-1 * var(--season-sway));
+  }
+  to {
+    translate: var(--season-sway);
+  }
+}
+
+.season {
+  position: relative;
+}
+
+.season::before,
+.season::after {
+  content: '';
+  position: absolute;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  transition:
+    opacity 0.2s,
+    display 0.2s allow-discrete;
+}
+
+.hoverTrigger.season:hover::before,
+.hoverTrigger.season:hover::after,
+.hoverTrigger:hover .season::before,
+.hoverTrigger:hover .season::after {
+  display: block;
+  opacity: 1;
+}
+
+.snowfall {
+  --crystal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg stroke='%23dcebff' stroke-width='.9' stroke-linecap='round' fill='none'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 6 6' to='360 6 6' dur='9s' repeatCount='indefinite'/%3E%3Cpath d='M6 1.200v9.600M1.850 3.600l8.300 4.800M1.850 8.400l8.300-4.800'/%3E%3Cpath d='M4.900 2.300 6 3.300l1.100-1M4.900 9.700 6 8.700l1.100 1M2.200 5.200l1.400-.3-.4-1.400M9.800 6.800l-1.400.3.4 1.400M2.200 6.800l1.400.3-.4 1.400M9.800 5.200l-1.400-.3.4-1.400' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.snowfall::before,
+.snowfall::after {
+  --season-period: 3.286em;
+  --flake: radial-gradient(circle closest-side, #fff 30%, rgb(156 200 255 / 0.85) 70%, transparent);
+
+  inset: calc(50% - 1.786em) -0.714em auto;
+  height: calc(3.286em + var(--season-period));
+  background-repeat: repeat-y;
+  filter: drop-shadow(0 0 1px rgb(64 132 245 / 0.75));
+  mask: linear-gradient(transparent, #000 28%, #000 60%, transparent 92%) 0 0 / 100% 3.286em no-repeat;
+}
+
+.snowfall::before {
+  --season-sway: 0.143em;
+
+  background-image: var(--flake), var(--flake), var(--flake), var(--flake), var(--flake);
+  background-size:
+    0.179em 3.286em,
+    0.179em 3.286em,
+    0.214em 3.286em,
+    0.179em 3.286em,
+    0.214em 3.286em;
+  background-position:
+    4% 0.214em,
+    27% 2.214em,
+    50% 1em,
+    73% 2.857em,
+    96% 1.571em;
+  animation:
+    seasonFall 6.4s linear infinite,
+    seasonSway 2.9s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.snowfall::after {
+  --season-sway: -0.214em;
+
+  background-image: var(--flake), var(--crystal), var(--flake), var(--flake);
+  background-size:
+    0.286em 3.286em,
+    0.5em 3.286em,
+    0.25em 3.286em,
+    0.286em 3.286em;
+  background-position:
+    14% 2.571em,
+    38% 0.714em,
+    62% 1.857em,
+    86% 0.143em;
+  animation:
+    seasonFall 4.4s linear infinite,
+    seasonSway 2.3s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.bats {
+  --bat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cg fill='%23a970ff'%3E%3Cpath id='w' d='M12 8.5C10.5 6 9 4.500 7 4C5 3.500 2.500 3.800.5 2C1.200 5 1.200 7.500 2.200 10C3.200 8.600 4.600 8.400 5.600 9.600C6.400 8.400 8 8.300 9 9.800C9.800 9 11 9.200 12 10.500Z'%3E%3Canimate attributeName='d' dur='0.28s' repeatCount='indefinite' calcMode='spline' keySplines='.4 0 .6 1;.4 0 .6 1' values='M12 8.5C10.5 6 9 4.500 7 4C5 3.500 2.500 3.800.5 2C1.200 5 1.200 7.500 2.200 10C3.200 8.600 4.600 8.400 5.600 9.600C6.400 8.400 8 8.300 9 9.800C9.800 9 11 9.200 12 10.500Z;M12 8.5C10.5 7.500 9 7.500 7.500 8.500C6 9.500 4 11 3 14.500C4 13 5.200 12.800 6 13.600C6.400 12 7.600 11.400 8.600 12.200C9 11 10 10.400 11 10.900C11.400 10.600 11.800 10.500 12 10.500Z;M12 8.5C10.5 6 9 4.500 7 4C5 3.500 2.500 3.800.5 2C1.200 5 1.200 7.500 2.200 10C3.200 8.600 4.600 8.400 5.600 9.600C6.400 8.400 8 8.300 9 9.800C9.800 9 11 9.200 12 10.500Z'/%3E%3C/path%3E%3Cuse href='%23w' transform='matrix(-1 0 0 1 24 0)'/%3E%3Cellipse cx='12' cy='9.300' rx='2' ry='3.200'/%3E%3Ccircle cx='12' cy='6' r='1.900'/%3E%3Cpath d='M10.200 5.600 10.300 2.800 12 5 13.700 2.800 13.800 5.600Z'/%3E%3C/g%3E%3C/svg%3E");
+  --bat-slow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cg fill='%239b5cf6'%3E%3Cpath id='w' d='M12 8.5C10.5 6 9 4.500 7 4C5 3.500 2.500 3.800.5 2C1.200 5 1.200 7.500 2.200 10C3.200 8.600 4.600 8.400 5.600 9.600C6.400 8.400 8 8.300 9 9.800C9.800 9 11 9.200 12 10.500Z'%3E%3Canimate attributeName='d' dur='0.36s' repeatCount='indefinite' calcMode='spline' keySplines='.4 0 .6 1;.4 0 .6 1' values='M12 8.5C10.5 6 9 4.500 7 4C5 3.500 2.500 3.800.5 2C1.200 5 1.200 7.500 2.200 10C3.200 8.600 4.600 8.400 5.600 9.600C6.400 8.400 8 8.300 9 9.800C9.800 9 11 9.200 12 10.500Z;M12 8.5C10.5 7.500 9 7.500 7.500 8.500C6 9.500 4 11 3 14.500C4 13 5.200 12.800 6 13.600C6.400 12 7.600 11.400 8.600 12.200C9 11 10 10.400 11 10.900C11.400 10.600 11.800 10.500 12 10.500Z;M12 8.5C10.5 6 9 4.500 7 4C5 3.500 2.500 3.800.5 2C1.200 5 1.200 7.500 2.200 10C3.200 8.600 4.600 8.400 5.600 9.600C6.400 8.400 8 8.300 9 9.800C9.800 9 11 9.200 12 10.500Z'/%3E%3C/path%3E%3Cuse href='%23w' transform='matrix(-1 0 0 1 24 0)'/%3E%3Cellipse cx='12' cy='9.300' rx='2' ry='3.200'/%3E%3Ccircle cx='12' cy='6' r='1.900'/%3E%3Cpath d='M10.200 5.600 10.300 2.800 12 5 13.700 2.800 13.800 5.600Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bats::before,
+.bats::after {
+  inset: calc(50% - 2em) -1.143em auto;
+  height: 3.071em;
+  mask-repeat: no-repeat;
+}
+
+.bats::before {
+  --a: mod(var(--bttv-season-time) + 0, 1);
+  --a-fade: min(1, var(--a) * 5, (1 - var(--a)) * 3);
+  --b: mod(var(--bttv-season-time) + 0.5, 1);
+  --b-fade: min(1, var(--b) * 5, (1 - var(--b)) * 3);
+
+  background-image: var(--bat), var(--bat-slow);
+  background-size:
+    calc(0.643em + var(--a) * 0.429em) calc((0.643em + var(--a) * 0.429em) * 0.667),
+    calc(0.571em + var(--b) * 0.429em) calc((0.571em + var(--b) * 0.429em) * 0.667);
+  background-position:
+    calc(34% + var(--a) * -30% + sin(var(--a) * 720deg) * 0.214em)
+      calc(76% - var(--a) * 78% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(66% + var(--b) * 30% + sin(var(--b) * 720deg) * -0.214em)
+      calc(76% - var(--b) * 74% + sin(var(--b) * 1080deg) * 0.107em);
+  mask-image: linear-gradient(rgb(0 0 0 / var(--a-fade)) 0 0), linear-gradient(rgb(0 0 0 / var(--b-fade)) 0 0);
+  mask-size:
+    calc(0.643em + var(--a) * 0.429em + 0.143em) calc((0.643em + var(--a) * 0.429em) * 0.667 + 0.143em),
+    calc(0.571em + var(--b) * 0.429em + 0.143em) calc((0.571em + var(--b) * 0.429em) * 0.667 + 0.143em);
+  mask-position:
+    calc(34% + var(--a) * -30% + sin(var(--a) * 720deg) * 0.214em)
+      calc(76% - var(--a) * 78% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(66% + var(--b) * 30% + sin(var(--b) * 720deg) * -0.214em)
+      calc(76% - var(--b) * 74% + sin(var(--b) * 1080deg) * 0.107em);
+  animation:
+    seasonTime 3.2s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.bats::after {
+  --a: mod(var(--bttv-season-time) + 0.2, 1);
+  --a-fade: min(1, var(--a) * 5, (1 - var(--a)) * 3);
+  --b: mod(var(--bttv-season-time) + 0.72, 1);
+  --b-fade: min(1, var(--b) * 5, (1 - var(--b)) * 3);
+
+  background-image: var(--bat-slow), var(--bat);
+  background-size:
+    calc(0.571em + var(--a) * 0.357em) calc((0.571em + var(--a) * 0.357em) * 0.667),
+    calc(0.571em + var(--b) * 0.429em) calc((0.571em + var(--b) * 0.429em) * 0.667);
+  background-position:
+    calc(16% + var(--a) * -12% + sin(var(--a) * 540deg) * -0.214em)
+      calc(76% - var(--a) * 70% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(84% + var(--b) * 12% + sin(var(--b) * 540deg) * 0.214em)
+      calc(76% - var(--b) * 72% + sin(var(--b) * 1080deg) * 0.107em);
+  mask-image: linear-gradient(rgb(0 0 0 / var(--a-fade)) 0 0), linear-gradient(rgb(0 0 0 / var(--b-fade)) 0 0);
+  mask-size:
+    calc(0.571em + var(--a) * 0.357em + 0.143em) calc((0.571em + var(--a) * 0.357em) * 0.667 + 0.143em),
+    calc(0.571em + var(--b) * 0.429em + 0.143em) calc((0.571em + var(--b) * 0.429em) * 0.667 + 0.143em);
+  mask-position:
+    calc(16% + var(--a) * -12% + sin(var(--a) * 540deg) * -0.214em)
+      calc(76% - var(--a) * 70% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(84% + var(--b) * 12% + sin(var(--b) * 540deg) * 0.214em)
+      calc(76% - var(--b) * 72% + sin(var(--b) * 1080deg) * 0.107em);
+  animation:
+    seasonTime 4.3s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.eggs {
+  --egg-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' preserveAspectRatio='none'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='-9 7 11;9 7 11;-9 7 11' dur='0.9s' repeatCount='indefinite' calcMode='spline' keySplines='.4 0 .6 1;.4 0 .6 1'/%3E%3CclipPath id='e'%3E%3Cpath d='M7 1.800C9.500 1.800 11 5.300 11 7.800C11 10.300 9.300 12.200 7 12.200C4.700 12.200 3 10.300 3 7.800C3 5.300 4.500 1.800 7 1.800Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23e)'%3E%3Crect width='14' height='14' fill='%23ff9ac4'/%3E%3Cpath d='M2 7.900 3.700 6.300 5.300 7.900 7 6.300 8.700 7.900 10.300 6.300 12 7.900' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='1.200' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --egg-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' preserveAspectRatio='none'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='-9 7 11;9 7 11;-9 7 11' dur='1.1s' repeatCount='indefinite' calcMode='spline' keySplines='.4 0 .6 1;.4 0 .6 1'/%3E%3CclipPath id='e'%3E%3Cpath d='M7 1.800C9.500 1.800 11 5.300 11 7.800C11 10.300 9.300 12.200 7 12.200C4.700 12.200 3 10.300 3 7.800C3 5.300 4.500 1.800 7 1.800Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23e)'%3E%3Crect width='14' height='14' fill='%2378bfff'/%3E%3Cpath d='M2 7.900 3.700 6.300 5.300 7.900 7 6.300 8.700 7.900 10.300 6.300 12 7.900' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='1.200' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --egg-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' preserveAspectRatio='none'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='-9 7 11;9 7 11;-9 7 11' dur='0.8s' repeatCount='indefinite' calcMode='spline' keySplines='.4 0 .6 1;.4 0 .6 1'/%3E%3CclipPath id='e'%3E%3Cpath d='M7 1.800C9.500 1.800 11 5.300 11 7.800C11 10.300 9.300 12.200 7 12.200C4.700 12.200 3 10.300 3 7.800C3 5.300 4.500 1.800 7 1.800Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23e)'%3E%3Crect width='14' height='14' fill='%23ffcd57'/%3E%3Cpath d='M2 7.900 3.700 6.300 5.300 7.900 7 6.300 8.700 7.900 10.300 6.300 12 7.900' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='1.200' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --egg-mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' preserveAspectRatio='none'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='-9 7 11;9 7 11;-9 7 11' dur='1s' repeatCount='indefinite' calcMode='spline' keySplines='.4 0 .6 1;.4 0 .6 1'/%3E%3CclipPath id='e'%3E%3Cpath d='M7 1.800C9.500 1.800 11 5.300 11 7.800C11 10.300 9.300 12.200 7 12.200C4.700 12.200 3 10.300 3 7.800C3 5.300 4.500 1.800 7 1.800Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23e)'%3E%3Crect width='14' height='14' fill='%2363d6a6'/%3E%3Cpath d='M2 7.900 3.700 6.300 5.300 7.900 7 6.300 8.700 7.900 10.300 6.300 12 7.900' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='1.200' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.eggs::before,
+.eggs::after {
+  inset: calc(50% - 2.357em) -0.857em auto;
+  height: 3.143em;
+}
+
+.eggs::before {
+  --a: min(1, mod(var(--bttv-season-time) + 0, 1) * 2);
+  --a-hop: mod(var(--a) * 5, 1);
+  --a-arc: calc(var(--a-hop) * (1 - var(--a-hop)) * 4);
+  --a-pop: min(1, var(--a) * 16, (1 - var(--a)) * 16);
+  --b: min(1, mod(var(--bttv-season-time) + 0.5, 1) * 2);
+  --b-hop: mod(var(--b) * 5, 1);
+  --b-arc: calc(var(--b-hop) * (1 - var(--b-hop)) * 4);
+  --b-pop: min(1, var(--b) * 16, (1 - var(--b)) * 16);
+
+  background-image: var(--egg-pink), var(--egg-mint);
+  background-size:
+    calc((0.929em + (1 - var(--a-arc)) * 0.107em) * var(--a-pop))
+      calc((0.929em - (1 - var(--a-arc)) * 0.107em) * var(--a-pop)),
+    calc((0.857em + (1 - var(--b-arc)) * 0.107em) * var(--b-pop))
+      calc((0.857em - (1 - var(--b-arc)) * 0.107em) * var(--b-pop));
+  background-position:
+    left calc(6% + (var(--a) - 0.5) * 1.143em) bottom calc(1em + var(--a-arc) * 0.5em),
+    left calc(22% + (var(--b) - 0.5) * 1.143em) bottom calc(1em + var(--b-arc) * 0.429em);
+  mask-image: linear-gradient(rgb(0 0 0 / calc(var(--a-pop) + var(--b-pop))) 0 0);
+  animation:
+    seasonTime 4.4s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.eggs::after {
+  --a: min(1, mod(var(--bttv-season-time) + 0.75, 1) * 2);
+  --a-hop: mod(var(--a) * 5, 1);
+  --a-arc: calc(var(--a-hop) * (1 - var(--a-hop)) * 4);
+  --a-pop: min(1, var(--a) * 16, (1 - var(--a)) * 16);
+  --b: min(1, mod(var(--bttv-season-time) + 0.25, 1) * 2);
+  --b-hop: mod(var(--b) * 5, 1);
+  --b-arc: calc(var(--b-hop) * (1 - var(--b-hop)) * 4);
+  --b-pop: min(1, var(--b) * 16, (1 - var(--b)) * 16);
+
+  background-image: var(--egg-yellow), var(--egg-blue);
+  background-size:
+    calc((0.857em + (1 - var(--a-arc)) * 0.107em) * var(--a-pop))
+      calc((0.857em - (1 - var(--a-arc)) * 0.107em) * var(--a-pop)),
+    calc((0.929em + (1 - var(--b-arc)) * 0.107em) * var(--b-pop))
+      calc((0.929em - (1 - var(--b-arc)) * 0.107em) * var(--b-pop));
+  background-position:
+    left calc(58% + (var(--a) - 0.5) * 1.143em) bottom calc(1em + var(--a-arc) * 0.429em),
+    left calc(80% + (var(--b) - 0.5) * 1.143em) bottom calc(1em + var(--b-arc) * 0.5em);
+  mask-image: linear-gradient(rgb(0 0 0 / calc(var(--a-pop) + var(--b-pop))) 0 0);
+  animation:
+    seasonTime 4.4s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.hearts {
+  --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11'%3E%3Cpath d='M6 10.400C2 7.400.6 5.400.6 3.500A2.900 2.900 0 0 1 6 2.200A2.900 2.900 0 0 1 11.400 3.500C11.400 5.400 10 7.400 6 10.400Z' fill='%23ff5c8a'/%3E%3C/svg%3E");
+  --heart-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11'%3E%3Cpath d='M6 10.400C2 7.400.6 5.400.6 3.500A2.900 2.900 0 0 1 6 2.200A2.900 2.900 0 0 1 11.400 3.500C11.400 5.400 10 7.400 6 10.400Z' fill='%23ff8fb1'/%3E%3C/svg%3E");
+}
+
+.hearts::before,
+.hearts::after {
+  --season-period: 2.571em;
+
+  inset: calc(50% - 1.643em) -0.714em auto;
+  height: calc(2.571em + var(--season-period));
+  background-repeat: repeat-y;
+  mask: linear-gradient(transparent, #000 30%, #000 55%, transparent 78%) 0 0 / 100% 2.571em no-repeat;
+}
+
+.hearts::before {
+  --season-sway: 0.214em;
+
+  background-image: var(--heart), var(--heart-light), var(--heart);
+  background-size:
+    0.5em 2.571em,
+    0.429em 2.571em,
+    0.571em 2.571em;
+  background-position:
+    8% 0.143em,
+    46% 1.786em,
+    84% 0.929em;
+  animation:
+    seasonRise 3.4s linear infinite,
+    seasonSway 2.1s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.hearts::after {
+  --season-sway: -0.214em;
+
+  background-image: var(--heart-light), var(--heart);
+  background-size:
+    0.429em 2.571em,
+    0.5em 2.571em;
+  background-position:
+    27% 2.214em,
+    66% 0.5em;
+  animation:
+    seasonRise 4.6s linear infinite,
+    seasonSway 2.7s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
 }
