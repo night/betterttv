@@ -177,6 +177,9 @@ function EmoteMenu({
   }, []);
 
   const handleClose = useCallback(() => {
+    // emotes used while the menu was open only get reordered once it closes
+    emoteMenuViewStore.updateFrecents();
+
     const listEl = emoteListRef.current;
     if (listEl != null) {
       listEl.scrollTo(0, 0);

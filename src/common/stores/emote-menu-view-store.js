@@ -452,8 +452,16 @@ class EmoteMenuViewStore extends SafeEventEmitter {
     this.markDirty(forceUpdate);
   }
 
-  trackHistory(emote, forceUpdate = false) {
+  trackHistory(emote) {
     emoteStorage.trackHistory(emote);
+  }
+
+  updateFrecents(forceUpdate = false) {
+    if (!emoteStorage.frecentsStale) {
+      return;
+    }
+
+    emoteStorage.updateFrecents();
     this.markDirty(forceUpdate);
   }
 
