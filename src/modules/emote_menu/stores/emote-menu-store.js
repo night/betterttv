@@ -79,6 +79,7 @@ class EmoteMenuStore {
     }
 
     this.frecents = [];
+    this.frecentsStale = false;
     this.favorites = this.emoteMenuStore.favorites;
 
     this.updateFrecents(true);
@@ -105,7 +106,10 @@ class EmoteMenuStore {
 
     this.emoteMenuStore.usageHistory[emoteCanonicalId] = emoteHistory;
 
-    this.updateFrecents();
+    // the use is saved right away, but the frecents order is left alone until updateFrecents is called
+    // so emotes don't move around under the cursor while the emote menu is open
+    this.frecentsStale = true;
+    this.save();
   }
 
   updateFrecents(updateScores = false) {
@@ -121,6 +125,7 @@ class EmoteMenuStore {
 
     this.frecents = sortedTrimmedUsageHistory.map(([emoteCanonicalId]) => emoteCanonicalId);
     this.emoteMenuStore.usageHistory = Object.fromEntries(sortedTrimmedUsageHistory);
+    this.frecentsStale = false;
 
     this.save();
   }
