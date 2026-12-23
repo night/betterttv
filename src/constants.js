@@ -513,6 +513,10 @@ export const UsernameHoverEffects = {
   FLIP: 'flip',
   BOUNCE: 'bounce',
   WAVE: 'wave',
+  SNOWFALL: 'snowfall',
+  HEARTS: 'hearts',
+  EGGS: 'eggs',
+  BATS: 'bats',
 };
 
 // api contract strings, keep in sync with betterttv-private
