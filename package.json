@@ -58,10 +58,10 @@
     "> 0.25%, not dead"
   ],
   "devDependencies": {
-    "@eslint-react/eslint-plugin": "5.30.9",
-    "@formatjs/cli": "6.24.4",
-    "@formatjs/unplugin": "^2.1.9",
-    "@sentry/vite-plugin": "11.28.0",
+    "@eslint-react/eslint-plugin": "5.30.10",
+    "@formatjs/cli": "6.24.8",
+    "@formatjs/unplugin": "^2.1.13",
+    "@sentry/vite-plugin": "11.29.0",
     "autoprefixer": "10.7.1",
     "browserslist-to-esbuild": "2.1.1",
     "emoji-toolkit": "11.0.0",
@@ -70,7 +70,7 @@
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-import-x": "4.20.4",
     "eslint-plugin-prettier": "5.5.7",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "got": "16.3.2",
     "postcss": "8.5.35",
     "postcss-hexrgba": "2.1.0",
@@ -78,7 +78,7 @@
     "postcss-preset-env": "^11.6.3",
     "postcss-url": "10.1.4",
     "prettier": "3.10.3",
-    "vite": "8.4.4"
+    "vite": "8.4.6"
   },
   "overrides": {
     "minimatch@<11.0.8": "^11.0.8",
