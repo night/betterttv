@@ -236,6 +236,11 @@
   content: none;
 }
 
+.reducedMotion .season::before,
+.reducedMotion .season::after {
+  content: none;
+}
+
 @keyframes waveHop {
   0%,
   100% {
@@ -278,4 +283,318 @@
   to {
     transform: translateY(0);
   }
+}
+
+@property --bttv-season-time {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes seasonTime {
+  to {
+    --bttv-season-time: 1;
+  }
+}
+
+@keyframes seasonIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes seasonFall {
+  from {
+    transform: translateY(calc(-1 * var(--season-period)));
+    mask-position: 0 var(--season-period);
+  }
+  to {
+    transform: translateY(0);
+    mask-position: 0 0;
+  }
+}
+
+@keyframes seasonRise {
+  from {
+    transform: translateY(0);
+    mask-position: 0 0;
+  }
+  to {
+    transform: translateY(calc(-1 * var(--season-period)));
+    mask-position: 0 var(--season-period);
+  }
+}
+
+@keyframes seasonSway {
+  from {
+    translate: calc(-1 * var(--season-sway));
+  }
+  to {
+    translate: var(--season-sway);
+  }
+}
+
+.season {
+  position: relative;
+}
+
+.season::before,
+.season::after {
+  content: '';
+  position: absolute;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  transition:
+    opacity 0.2s,
+    display 0.2s allow-discrete;
+}
+
+.hoverTrigger.season:hover::before,
+.hoverTrigger.season:hover::after,
+.hoverTrigger:hover .season::before,
+.hoverTrigger:hover .season::after {
+  display: block;
+  opacity: 1;
+}
+
+.snowfall {
+  --crystal: url(assets/username_effects/snowflake.svg);
+}
+
+.snowfall::before,
+.snowfall::after {
+  --season-period: 3.286em;
+  --flake: radial-gradient(circle closest-side, #fff 30%, rgb(156 200 255 / 0.85) 70%, transparent);
+
+  inset: calc(50% - 1.786em) -0.714em auto;
+  height: calc(3.286em + var(--season-period));
+  background-repeat: repeat-y;
+  filter: drop-shadow(0 0 1px rgb(64 132 245 / 0.75));
+  mask: linear-gradient(transparent, #000 28%, #000 60%, transparent 92%) 0 0 / 100% 3.286em no-repeat;
+}
+
+.snowfall::before {
+  --season-sway: 0.143em;
+
+  background-image: var(--flake), var(--flake), var(--flake), var(--flake), var(--flake);
+  background-size:
+    0.179em 3.286em,
+    0.179em 3.286em,
+    0.214em 3.286em,
+    0.179em 3.286em,
+    0.214em 3.286em;
+  background-position:
+    4% 0.214em,
+    27% 2.214em,
+    50% 1em,
+    73% 2.857em,
+    96% 1.571em;
+  animation:
+    seasonFall 6.4s linear infinite,
+    seasonSway 2.9s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.snowfall::after {
+  --season-sway: -0.214em;
+
+  background-image: var(--flake), var(--crystal), var(--flake), var(--flake);
+  background-size:
+    0.286em 3.286em,
+    0.5em 3.286em,
+    0.25em 3.286em,
+    0.286em 3.286em;
+  background-position:
+    14% 2.571em,
+    38% 0.714em,
+    62% 1.857em,
+    86% 0.143em;
+  animation:
+    seasonFall 4.4s linear infinite,
+    seasonSway 2.3s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.bats {
+  --bat: url(assets/username_effects/bat.svg);
+  --bat-slow: url(assets/username_effects/bat_slow.svg);
+}
+
+.bats::before,
+.bats::after {
+  inset: calc(50% - 2em) -1.143em auto;
+  height: 3.071em;
+  mask-repeat: no-repeat;
+}
+
+.bats::before {
+  --a: mod(var(--bttv-season-time) + 0, 1);
+  --a-fade: min(1, var(--a) * 5, (1 - var(--a)) * 3);
+  --b: mod(var(--bttv-season-time) + 0.5, 1);
+  --b-fade: min(1, var(--b) * 5, (1 - var(--b)) * 3);
+
+  background-image: var(--bat), var(--bat-slow);
+  background-size:
+    calc(0.643em + var(--a) * 0.429em) calc((0.643em + var(--a) * 0.429em) * 0.667),
+    calc(0.571em + var(--b) * 0.429em) calc((0.571em + var(--b) * 0.429em) * 0.667);
+  background-position:
+    calc(34% + var(--a) * -30% + sin(var(--a) * 720deg) * 0.214em)
+      calc(76% - var(--a) * 78% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(66% + var(--b) * 30% + sin(var(--b) * 720deg) * -0.214em)
+      calc(76% - var(--b) * 74% + sin(var(--b) * 1080deg) * 0.107em);
+  mask-image: linear-gradient(rgb(0 0 0 / var(--a-fade)) 0 0), linear-gradient(rgb(0 0 0 / var(--b-fade)) 0 0);
+  mask-size:
+    calc(0.643em + var(--a) * 0.429em + 0.143em) calc((0.643em + var(--a) * 0.429em) * 0.667 + 0.143em),
+    calc(0.571em + var(--b) * 0.429em + 0.143em) calc((0.571em + var(--b) * 0.429em) * 0.667 + 0.143em);
+  mask-position:
+    calc(34% + var(--a) * -30% + sin(var(--a) * 720deg) * 0.214em)
+      calc(76% - var(--a) * 78% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(66% + var(--b) * 30% + sin(var(--b) * 720deg) * -0.214em)
+      calc(76% - var(--b) * 74% + sin(var(--b) * 1080deg) * 0.107em);
+  animation:
+    seasonTime 3.2s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.bats::after {
+  --a: mod(var(--bttv-season-time) + 0.2, 1);
+  --a-fade: min(1, var(--a) * 5, (1 - var(--a)) * 3);
+  --b: mod(var(--bttv-season-time) + 0.72, 1);
+  --b-fade: min(1, var(--b) * 5, (1 - var(--b)) * 3);
+
+  background-image: var(--bat-slow), var(--bat);
+  background-size:
+    calc(0.571em + var(--a) * 0.357em) calc((0.571em + var(--a) * 0.357em) * 0.667),
+    calc(0.571em + var(--b) * 0.429em) calc((0.571em + var(--b) * 0.429em) * 0.667);
+  background-position:
+    calc(16% + var(--a) * -12% + sin(var(--a) * 540deg) * -0.214em)
+      calc(76% - var(--a) * 70% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(84% + var(--b) * 12% + sin(var(--b) * 540deg) * 0.214em)
+      calc(76% - var(--b) * 72% + sin(var(--b) * 1080deg) * 0.107em);
+  mask-image: linear-gradient(rgb(0 0 0 / var(--a-fade)) 0 0), linear-gradient(rgb(0 0 0 / var(--b-fade)) 0 0);
+  mask-size:
+    calc(0.571em + var(--a) * 0.357em + 0.143em) calc((0.571em + var(--a) * 0.357em) * 0.667 + 0.143em),
+    calc(0.571em + var(--b) * 0.429em + 0.143em) calc((0.571em + var(--b) * 0.429em) * 0.667 + 0.143em);
+  mask-position:
+    calc(16% + var(--a) * -12% + sin(var(--a) * 540deg) * -0.214em)
+      calc(76% - var(--a) * 70% + sin(var(--a) * 1080deg) * 0.107em),
+    calc(84% + var(--b) * 12% + sin(var(--b) * 540deg) * 0.214em)
+      calc(76% - var(--b) * 72% + sin(var(--b) * 1080deg) * 0.107em);
+  animation:
+    seasonTime 4.3s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.eggs {
+  --egg-pink: url(assets/username_effects/egg_pink.svg);
+  --egg-blue: url(assets/username_effects/egg_blue.svg);
+  --egg-yellow: url(assets/username_effects/egg_yellow.svg);
+  --egg-mint: url(assets/username_effects/egg_mint.svg);
+}
+
+.eggs::before,
+.eggs::after {
+  inset: calc(50% - 2.357em) -0.857em auto;
+  height: 3.143em;
+}
+
+.eggs::before {
+  --a: min(1, mod(var(--bttv-season-time) + 0, 1) * 2);
+  --a-hop: mod(var(--a) * 5, 1);
+  --a-arc: calc(var(--a-hop) * (1 - var(--a-hop)) * 4);
+  --a-pop: min(1, var(--a) * 16, (1 - var(--a)) * 16);
+  --b: min(1, mod(var(--bttv-season-time) + 0.5, 1) * 2);
+  --b-hop: mod(var(--b) * 5, 1);
+  --b-arc: calc(var(--b-hop) * (1 - var(--b-hop)) * 4);
+  --b-pop: min(1, var(--b) * 16, (1 - var(--b)) * 16);
+
+  background-image: var(--egg-pink), var(--egg-mint);
+  background-size:
+    calc((0.929em + (1 - var(--a-arc)) * 0.107em) * var(--a-pop))
+      calc((0.929em - (1 - var(--a-arc)) * 0.107em) * var(--a-pop)),
+    calc((0.857em + (1 - var(--b-arc)) * 0.107em) * var(--b-pop))
+      calc((0.857em - (1 - var(--b-arc)) * 0.107em) * var(--b-pop));
+  background-position:
+    left calc(6% + (var(--a) - 0.5) * 1.143em) bottom calc(1em + var(--a-arc) * 0.5em),
+    left calc(22% + (var(--b) - 0.5) * 1.143em) bottom calc(1em + var(--b-arc) * 0.429em);
+  mask-image: linear-gradient(rgb(0 0 0 / calc(var(--a-pop) + var(--b-pop))) 0 0);
+  animation:
+    seasonTime 4.4s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.eggs::after {
+  --a: min(1, mod(var(--bttv-season-time) + 0.75, 1) * 2);
+  --a-hop: mod(var(--a) * 5, 1);
+  --a-arc: calc(var(--a-hop) * (1 - var(--a-hop)) * 4);
+  --a-pop: min(1, var(--a) * 16, (1 - var(--a)) * 16);
+  --b: min(1, mod(var(--bttv-season-time) + 0.25, 1) * 2);
+  --b-hop: mod(var(--b) * 5, 1);
+  --b-arc: calc(var(--b-hop) * (1 - var(--b-hop)) * 4);
+  --b-pop: min(1, var(--b) * 16, (1 - var(--b)) * 16);
+
+  background-image: var(--egg-yellow), var(--egg-blue);
+  background-size:
+    calc((0.857em + (1 - var(--a-arc)) * 0.107em) * var(--a-pop))
+      calc((0.857em - (1 - var(--a-arc)) * 0.107em) * var(--a-pop)),
+    calc((0.929em + (1 - var(--b-arc)) * 0.107em) * var(--b-pop))
+      calc((0.929em - (1 - var(--b-arc)) * 0.107em) * var(--b-pop));
+  background-position:
+    left calc(58% + (var(--a) - 0.5) * 1.143em) bottom calc(1em + var(--a-arc) * 0.429em),
+    left calc(80% + (var(--b) - 0.5) * 1.143em) bottom calc(1em + var(--b-arc) * 0.5em);
+  mask-image: linear-gradient(rgb(0 0 0 / calc(var(--a-pop) + var(--b-pop))) 0 0);
+  animation:
+    seasonTime 4.4s linear infinite,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.hearts {
+  --heart: url(assets/username_effects/heart.svg);
+  --heart-light: url(assets/username_effects/heart_light.svg);
+}
+
+.hearts::before,
+.hearts::after {
+  --season-period: 2.571em;
+
+  inset: calc(50% - 1.643em) -0.714em auto;
+  height: calc(2.571em + var(--season-period));
+  background-repeat: repeat-y;
+  mask: linear-gradient(transparent, #000 30%, #000 55%, transparent 78%) 0 0 / 100% 2.571em no-repeat;
+}
+
+.hearts::before {
+  --season-sway: 0.214em;
+
+  background-image: var(--heart), var(--heart-light), var(--heart);
+  background-size:
+    0.5em 2.571em,
+    0.429em 2.571em,
+    0.571em 2.571em;
+  background-position:
+    8% 0.143em,
+    46% 1.786em,
+    84% 0.929em;
+  animation:
+    seasonRise 3.4s linear infinite,
+    seasonSway 2.1s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
+}
+
+.hearts::after {
+  --season-sway: -0.214em;
+
+  background-image: var(--heart-light), var(--heart);
+  background-size:
+    0.429em 2.571em,
+    0.5em 2.571em;
+  background-position:
+    27% 2.214em,
+    66% 0.5em;
+  animation:
+    seasonRise 4.6s linear infinite,
+    seasonSway 2.7s ease-in-out infinite alternate,
+    seasonIn 0.4s 0.1s backwards;
 }

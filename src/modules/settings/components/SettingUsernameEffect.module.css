@@ -29,6 +29,10 @@
   height: 24px;
 }
 
+.tooltipLines {
+  text-align: center;
+}
+
 .usernameEffectRequirement {
   display: flex;
   flex-direction: column;

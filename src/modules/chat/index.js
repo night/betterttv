@@ -3,6 +3,7 @@ import clickableStyles from '@/common/styles/Clickable.module.css';
 import effects from '@/common/styles/UsernameEffects.module.css';
 import fonts from '@/common/styles/UsernameFonts.module.css';
 import {shouldReduceMotion} from '@/common/utils/reduced-motion';
+import {isSeasonalUsernameHoverEffect, isUsernameHoverEffectInSeason} from '@/common/utils/seasonal-hover-effect';
 import injectUsernameEffectFilters from '@/common/utils/username-effect-filters';
 import {
   EmoteTypeFlags,
@@ -490,12 +491,22 @@ class ChatModule {
       return;
     }
 
+    if (!isUsernameHoverEffectInSeason(usernameHoverEffect)) {
+      return;
+    }
+
+    const trigger = fromNode.closest(USERNAME_HOVER_EFFECT_TRIGGER_SELECTOR);
+    if (isSeasonalUsernameHoverEffect(usernameHoverEffect)) {
+      trigger?.classList.add(effects.hoverTrigger, effects.season, hoverEffectClassName);
+      return;
+    }
+
     if (usernameHoverEffect === UsernameHoverEffects.FLIP) {
       fromNode.dataset.bttvName = fromNode.textContent;
     }
 
     fromNode.classList.add(hoverEffectClassName);
-    fromNode.closest(USERNAME_HOVER_EFFECT_TRIGGER_SELECTOR)?.classList.add(effects.hoverTrigger);
+    trigger?.classList.add(effects.hoverTrigger);
   }
 
   _messageParser(element, messageObj, fromNode, badgesContainer, messageParts = []) {

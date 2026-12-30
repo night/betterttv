@@ -22,18 +22,46 @@ const EFFECT_CARDS = [
   {value: UsernameHoverEffects.WAVE, label: formatMessage({defaultMessage: 'Wave'})},
   {value: UsernameHoverEffects.BOUNCE, label: formatMessage({defaultMessage: 'Bounce'})},
   {value: UsernameHoverEffects.FLIP, label: formatMessage({defaultMessage: 'Flip'})},
+  {
+    value: UsernameHoverEffects.SNOWFALL,
+    label: formatMessage({defaultMessage: 'Snowfall'}),
+    season: formatMessage({defaultMessage: '(Active in December)'}),
+  },
+  {
+    value: UsernameHoverEffects.HEARTS,
+    label: formatMessage({defaultMessage: 'Hearts'}),
+    season: formatMessage({defaultMessage: '(Active in February)'}),
+  },
+  {
+    value: UsernameHoverEffects.EGGS,
+    label: formatMessage({defaultMessage: 'Eggs'}),
+    season: formatMessage({defaultMessage: '(Active in April)'}),
+  },
+  {
+    value: UsernameHoverEffects.BATS,
+    label: formatMessage({defaultMessage: 'Bats'}),
+    season: formatMessage({defaultMessage: '(Active in October)'}),
+  },
 ];
 
 const UsernameHoverEffectRequirementDisplayTitleByEffect = {
   [UsernameHoverEffects.WAVE]: formatMessage({defaultMessage: 'Wave Effect'}),
   [UsernameHoverEffects.BOUNCE]: formatMessage({defaultMessage: 'Bounce Effect'}),
   [UsernameHoverEffects.FLIP]: formatMessage({defaultMessage: 'Flip Effect'}),
+  [UsernameHoverEffects.SNOWFALL]: formatMessage({defaultMessage: 'Snowfall Effect'}),
+  [UsernameHoverEffects.HEARTS]: formatMessage({defaultMessage: 'Hearts Effect'}),
+  [UsernameHoverEffects.EGGS]: formatMessage({defaultMessage: 'Eggs Effect'}),
+  [UsernameHoverEffects.BATS]: formatMessage({defaultMessage: 'Bats Effect'}),
 };
 
 const UsernameHoverEffectRequirementDisplayTextByEffect = {
   [UsernameHoverEffects.WAVE]: formatMessage({defaultMessage: 'Rewarded to any Pro user.'}),
   [UsernameHoverEffects.BOUNCE]: formatMessage({defaultMessage: 'Rewarded to any Pro user.'}),
   [UsernameHoverEffects.FLIP]: formatMessage({defaultMessage: 'Rewarded to any annual Pro user.'}),
+  [UsernameHoverEffects.SNOWFALL]: formatMessage({defaultMessage: 'Rewarded to any Pro user.'}),
+  [UsernameHoverEffects.HEARTS]: formatMessage({defaultMessage: 'Rewarded to any Pro user.'}),
+  [UsernameHoverEffects.EGGS]: formatMessage({defaultMessage: 'Rewarded to any Pro user.'}),
+  [UsernameHoverEffects.BATS]: formatMessage({defaultMessage: 'Rewarded to any Pro user.'}),
 };
 
 function isEligibleForUsernameHoverEffect(eligibility, value) {
@@ -119,13 +147,22 @@ function SettingUsernameHoverEffect() {
         withIndicators={false}>
         <X className={styles.cardIcon} />
       </SettingRadioCard>
-      {EFFECT_CARDS.map(({value: effectValue, label}) => (
+      {EFFECT_CARDS.map(({value: effectValue, label, season}) => (
         <SettingRadioCard
           key={effectValue}
           value={effectValue}
           locked={isLocked(effectValue)}
           className={classNames(styles.usernameCard, effects.hoverTrigger)}
-          tooltip={label}
+          tooltip={
+            season != null ? (
+              <div className={styles.tooltipLines}>
+                <div>{label}</div>
+                <div>{season}</div>
+              </div>
+            ) : (
+              label
+            )
+          }
           ariaLabel={label}
           withIndicators={false}>
           <UsernameHoverEffectPreviewText value={effectValue}>{previewDisplayName}</UsernameHoverEffectPreviewText>
