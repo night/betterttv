@@ -13,8 +13,8 @@ function watchStreaksHidden() {
 class HideWatchStreaksModule {
   constructor() {
     watcher.on('chat.message.handler', (message) => this.handleMessage(message));
-    watcher.on('load', this.toggleRecoveryReminder);
-    settings.on(`changed.${SettingIds.CHAT}`, this.toggleRecoveryReminder);
+    watcher.on('load', this.toggleWatchStreakCallouts);
+    settings.on(`changed.${SettingIds.CHAT}`, this.toggleWatchStreakCallouts);
   }
 
   handleMessage({message, preventDefault}) {
@@ -24,8 +24,8 @@ class HideWatchStreaksModule {
     }
   }
 
-  toggleRecoveryReminder() {
-    document.body.classList.toggle(styles.hideRecoveryReminder, watchStreaksHidden());
+  toggleWatchStreakCallouts() {
+    document.body.classList.toggle(styles.hideWatchStreakCallouts, watchStreaksHidden());
   }
 }
 
